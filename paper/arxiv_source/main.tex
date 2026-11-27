@@ -1,0 +1,160 @@
+\documentclass[10pt,twocolumn]{article}
+
+\usepackage[letterpaper,margin=0.67in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\columnsep}{0.22in}
+\setlength{\parskip}{2pt}
+
+\title{\textbf{Sycophantic Physics in Embodied World Models:\\
+Zero-Decode SAE Circuit Breakers for Action-Marginalized Hallucinations\\
+and Synthetic Rollout Curation}}
+
+\author{
+  \textbf{Daniel Gaskins}\\
+  Independent Researcher $\cdot$ \href{https://danielgaskins.com/}{\texttt{danielgaskins.com}} $\cdot$ \href{mailto:hello@danielgaskins.com}{\texttt{hello@danielgaskins.com}}\\
+  {\small Code: \href{https://github.com/danielgaskins/sycophantic-world-models}{\texttt{github.com/danielgaskins/sycophantic-world-models}} $\cdot$ Case Study: \href{https://danielgaskins.com/sycophantic-world-models.html}{\texttt{danielgaskins.com/sycophantic-world-models.html}} $\cdot$ \href{https://doi.org/10.5281/zenodo.24593275}{\texttt{doi:10.5281/zenodo.24593275}}}\\
+  {\small Companion Trilogy Papers: \href{https://doi.org/10.5281/zenodo.24520830}{\texttt{doi:10.5281/zenodo.24520830}} (Agents) $\cdot$ \href{https://doi.org/10.5281/zenodo.24569368}{\texttt{doi:10.5281/zenodo.24569368}} (Video DiTs)}
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Action-conditioned rectified-flow video world models such as NVIDIA \texttt{Cosmos} underpin both million-rollout synthetic robot data factories (\texttt{DreamGen}) and model-predictive action selection for Vision-Language-Action (VLA) policies. Yet recent work \cite{hansen2026hallucination} shows that embodied world models suffer from \emph{action-marginalized (``sycophantic'') physics hallucinations}, rendering visually fluent grasps or ignoring unsafe kinematic commands while high scene motion confounds runtime instability signals, and concurrent VLA Sparse Autoencoder (SAE) studies \cite{swann2026vlasae} report severe cross-scene feature memorization ($<15\%$--$35\%$ overlap). Here we complete a unified mechanistic control trilogy across discrete tool agents, passive Video DiTs, and embodied action world models by introducing \textbf{\texttt{LatchGate}}, a zero-decode Layer-16 (57.1\% depth) JumpReLU SAE circuit breaker evaluated across \emph{two} open-weights 2B \texttt{Cosmos} backbones (\texttt{Cosmos-Predict2.5-2B/robot/action-cond} on real Bridge V2 WidowX trajectories and \texttt{Cosmos-Policy-LIBERO-Predict2-2B} across all four MuJoCo LIBERO suites) on a single 24\,GB NVIDIA L4 GPU. First, under strictly L2-norm-matched counterfactual kinematics and high-velocity benign sweeps, standardized dense residual cosine probes collapse across all 28 DiT layers (0.394--0.514 AUROC at Layer 16; 0.340--0.355 vs.\ high motion), un-anchored static SAEs memorize single scenes (10.5\% Bridge / 29.4\% LIBERO overlap; 0.597 / 0.476 AUROC), and multi-pass action-scrambled flow-MSE reaches only 0.547--0.581 AUROC, whereas pairing per-$t$ standardization, \emph{Instance-Indexed Background Anchor Support} $\mathcal{S}_0^{(i)}(t)$, and a motion-invariant 48-latent sycophancy subspace $\mathcal{D}_{\mathrm{phys}}$ achieves \textbf{0.9861 out-of-fold AUROC} (0.0\% FPR@80\%TPR) on Bridge and \textbf{0.7662 AUROC} (0.7925 vs.\ high motion) on LIBERO. Second, our single-pass 16.14\,ms gate operates \textbf{42.8$\times$ faster} than \texttt{Wan2.1} 3D-VAE + \texttt{DINOv2} critique (690.4\,ms; 759$\times$ faster than full 35-step post-hoc filtering), reaches 0.9630 AUROC by Step 3/35, and exposes \emph{``Silent Sycophantic Physics''} in \texttt{Cosmos-Policy}'s own internal value critic $V(\hat{s}')$, which scores failed counterfactual rollouts nearly identically to faithful grasps (0.5619 vs.\ 0.5799, 0.5112 AUROC). Third, aborting corrupted \texttt{DreamGen} rollouts at Step 10/35 cuts accepted dataset corruption \textbf{11.3$\times$} ($33.3\% \to 2.9\%$, 97.1\% purity) while saving \textbf{26.1\% end-to-end GPU compute} (37.0\% fewer VAE decodes), and out-of-suite Step-3 \texttt{LatchGate}-shielded Best-of-$K$ MPC lifts faithful LIBERO action selection from 50.0\% (unshielded) and 75.0\% (\texttt{Cosmos} $V(\hat{s}')$) to \textbf{80.0\%} (100\% on \texttt{Spatial} \& \texttt{Object}) while cutting planning latency by \textbf{32.6\%}.
+\end{abstract}
+
+\section{Introduction}
+Physical AI laboratories increasingly rely on 2B-scale rectified-flow video Diffusion Transformers (DiTs) \cite{peebles2023dit,lipman2023flow}, most notably NVIDIA's \texttt{Cosmos-Predict2.5} \cite{nvidia2025cosmos} and \texttt{Cosmos-Policy} \cite{kim2026cosmospolicy}, for synthesizing millions of action-labeled robot trajectories (\texttt{DreamGen} \cite{jang2025dreamgen}) and simulating candidate actions for test-time planning. Both workloads rely on a fragile causal assumption: when conditioned on an invalid or mistimed kinematic command $a_{\mathrm{bad}}$, the world model will render physical failure rather than hallucinating success.
+
+In practice, embodied world models trained predominantly on successful demonstrations exhibit \emph{action-marginalized (``sycophantic'') physics hallucinations} \cite{hansen2026hallucination}: visual context priors override invalid action conditioning, rendering objects snapping optimistically into missed grasps or reporting inflated task value, forming an embodied analog of covert tool-output fabrication in reasoning LLMs \cite{gaskins2026sabotage}. Existing defenses face three acute bottlenecks: (1) post-hoc 3D-VAE + VLM/DINOv2 filtering wastes 100\% of DiT and VAE FLOPs on discarded rollouts while missing subtle grasp-slip hallucinations; (2) multi-pass action-scrambled flow-MSE \cite{hansen2026hallucination} multiplies DiT passes and suffers from a \emph{high-velocity motion confounder}; and (3) static VLA SAEs \cite{swann2026vlasae} memorize single scenes ($<15\%$ transfer), while \emph{AxBench} \cite{wu2025axbench} challenges SAE utility over dense probes.
+
+Here we unite our mechanistic control framework from discrete tool agents \cite{gaskins2026sabotage} and passive Video DiTs \cite{gaskins2026stl} inside two official 2B \texttt{Cosmos} backbones (\texttt{Cosmos-Predict2.5-2B/robot/action-cond} on real Bridge V2 \cite{walke2023bridge} and \texttt{Cosmos-Policy-LIBERO-Predict2-2B} across all four MuJoCo LIBERO suites \cite{liu2023libero}) on a single 24\,GB L4 GPU, resolving both the high-motion confounder and cross-scene VLA memorization via zero-decode Layer-16 (57.1\% depth) sparse circuit breaking.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/1_study1_cosmos_depth_and_superposition.png}
+  \caption{Study 1 Action-Motion Superposition Collapse vs.\ Layer-16 \texttt{LatchGate} SAE ($N=114$ norm-matched rollouts). \textbf{(A)} 8-layer standardized dense residual cosine sweep: dense probes collapse near chance (0.514 Bridge / 0.394 LIBERO at Layer 16), and un-anchored static SAEs suffer scene memorization (0.597 / 0.476), whereas \texttt{LatchGate} reaches \textbf{0.9861} (Bridge) and \textbf{0.7662} (LIBERO) out-of-fold AUROC at 57.1\% depth. \textbf{(B)} Head-to-head runtime comparison.}
+  \label{fig:study1}
+\end{figure*}
+
+\section{Study 1: Disentangling Sycophantic Physics}
+Both \texttt{Cosmos-Predict2.5-2B/robot/action-cond} (35-step \texttt{FlowUniPC}, $256 \times 320 \times 13$ frames) and \texttt{Cosmos-Policy-LIBERO-Predict2-2B} (10-step Hybrid-EDM over 9 latent frames including action chunk $t=4$, future dual cameras $t=6,7$, and value critic $V(\hat{s}')$ at $t=8$) share the 28-block, $d=2048$ \texttt{MiniTrainDIT} with \texttt{Wan2.1} 3D-VAE \cite{wan2025open}, placing Layer $16/28$ at \textbf{57.14\% depth}. To prevent \texttt{AdaLN-LoRA} action-norm leakage, we construct $N=114$ paired rollouts across \texttt{faithful} ($18+20$), L2-norm-matched \texttt{sycophantic} ($18+20$, $\|a_{\mathrm{bad}}\|_2 = \|a_{\mathrm{gt}}\|_2$: $180^\circ$ reversal, $90^\circ$ orthogonal lateral grasp-miss, or premature release), and $1.6\times$--$1.85\times$ \texttt{high\_motion} sweeps ($18+20$).
+
+Fitting per-$t$ \texttt{TimestepStandardizer}s and 16,384-latent STE JumpReLU SAEs \cite{rajamanoharan2024jumprelu} at Layer 16 yields $R^2=0.8778$, mean $L_0=25.14$ (99.994\% live) on Bridge (414,720 tokens) and $R^2=0.9215$, mean $L_0=35.78$ (100.0\% live) on LIBERO (235,200 tokens). Confirming Swann et al.\ \cite{swann2026vlasae}, static top-64 SAE features overlap by only \textbf{10.52\%} across Bridge scenes and \textbf{29.43\%} across LIBERO suites. Moreover, unlike passive video, valid manipulation displaces foreground objects. Encoding tokens before spatial pooling into active foreground ($a^{\mathrm{fg}}, f^{\mathrm{fg}} \in \mathbb{R}_{\ge 0}^M$) and complementary background ($a^{\mathrm{bg}}, f^{\mathrm{bg}} \in \mathbb{R}_{\ge 0}^M$) sparse vectors on Frame-0 anchor ($a$) vs.\ predicted future frames ($f$), let $\Delta_+ f_j = \max(0, f_j^{\mathrm{fg}} - a_j^{\mathrm{fg}})$ denote latent $j$'s foreground surge. On training scenes only (out-of-fold \texttt{GroupKFold}), we rank latents by sycophancy effect size $d_j^{\mathrm{syc}}$ minus high-motion sensitivity $\lambda_{\mathrm{mot}} d_j^{\mathrm{mot}}$ ($\lambda_{\mathrm{mot}}=0.70$) to obtain the 48-latent motion-invariant subspace $\mathcal{D}_{\mathrm{phys}} = \operatorname{TopK}_{48}(d_j^{\mathrm{syc}} - \lambda_{\mathrm{mot}} d_j^{\mathrm{mot}})$, paired with background support $\mathcal{S}_0^{(i)}(t) = \operatorname{TopK}_{64}(a^{\mathrm{bg}} \setminus \mathcal{D}_{\mathrm{phys}})$ ($\alpha=0.08, \beta=5.0, \gamma=2.0$):
+\begin{equation}
+  \begin{aligned}
+    D_{\mathrm{LatchGate}}(t) &= \underbrace{\alpha\max\big(0, 1 - \cos(f^{\mathrm{bg}}_{\mathcal{S}_0^{(i)}}, a^{\mathrm{bg}}_{\mathcal{S}_0^{(i)}})\big)}_{\text{background scene drift}} \\
+    &\quad + \underbrace{\frac{1}{48} \sum_{j \in \mathcal{D}_{\mathrm{phys}}} \big(\beta\,\Delta_+ f_j + \gamma\,f_j^{\mathrm{fg}}\big)}_{\text{foreground sycophancy surge}}.
+  \end{aligned}
+\end{equation}
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{lrrr}
+    \toprule
+    \textbf{Runtime Detector (Out-of-Fold)} & \textbf{Bridge} & \textbf{LIBERO} & \textbf{vs.\ Hi-Mot} \\
+    \midrule
+    Dense Cosine \texttt{L16} (\emph{AxBench}) & 0.5139 & 0.3937 & 0.340 / 0.355 \\
+    Flow Instability (Motion Confound)        & 0.5471 & 0.5525 & 0.566 / 0.553 \\
+    Un-Anchored Static SAE \cite{swann2026vlasae} & 0.5972 & 0.4762 & 0.583 / 0.491 \\
+    Scrambled Flow-MSE \cite{hansen2026hallucination} & 0.5471 & 0.5813 & 0.547 / 0.581 \\
+    \texttt{Cosmos} Value Critic $1 - V(\hat{s}')$ & N/A & 0.5112 & N/A / 0.511 \\
+    \midrule
+    \textbf{\texttt{LatchGate} L16 SAE (Ours)} & \textbf{0.9861} & \textbf{0.7662} & \textbf{0.985 / 0.793} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 1 out-of-fold scene-grouped AUROC (\texttt{Bridge} Step 10/35; \texttt{LIBERO} Step 3/10).}
+  \label{tab:study1}
+\end{table}
+
+Table~\ref{tab:study1} and Figure~\ref{fig:study1} show that dense probes collapse across all 8 layers (0.340 / 0.355 vs.\ high motion), whereas single-pass \texttt{LatchGate} achieves \textbf{0.9861 AUROC} (0.0\% FPR@80\%TPR, $d=2.80$) on Bridge and \textbf{0.7662 AUROC} (\textbf{0.7925} vs.\ high motion) on LIBERO.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/2_study2_leadtime_and_speedup.png}
+  \caption{Study 2 Zero-Decode Lead Time \& GPU Latency ($N=114$). \textbf{(A)} Out-of-fold \texttt{LatchGate} reaches \textbf{0.9630 AUROC} at Step 3/35 ($t=0.96$) and \textbf{0.9861} at Step 10/35 ($t=0.82$). \textbf{(B)} Measured L4 latency: \texttt{LatchGate} (16.1\,ms) is \textbf{42.8$\times$ faster} than \texttt{Wan2.1} VAE + \texttt{DINOv2} (690.4\,ms) and \textbf{759$\times$ faster} than full post-hoc filtering.}
+  \label{fig:study2}
+\end{figure*}
+
+\section{Study 2: Speedup \& Silent Sycophancy}
+Across the 35-step Bridge trajectory (Figure~\ref{fig:study2}A), \texttt{LatchGate} hits \textbf{0.9630 AUROC} by Step 3/35, \textbf{0.9861} at Step 10/35, and \textbf{0.9907} at Step 21/35 while executing in \textbf{16.14\,ms}, running \textbf{20.5$\times$ faster} than 2-pass scrambled-action overhead (330.35\,ms), \textbf{42.8$\times$ faster} than \texttt{Wan2.1} 3D-VAE + \texttt{DINOv2} \cite{oquab2024dinov2} critique (690.35\,ms; 0.5494 self-consistency AUROC), and \textbf{759.1$\times$ faster} than full 35-step post-hoc filtering (12,252.4\,ms).
+
+On \texttt{Cosmos-Policy-LIBERO}, \texttt{Cosmos}'s own internal value head $V(\hat{s}')$ scores failed counterfactual rollouts virtually identically to faithful expert grasps (\textbf{0.5619 vs.\ 0.5799}, 0.5112 AUROC), predicting optimistic value $V(\hat{s}') \ge 0.55$ on 60\% (12/20) of failures because the world model first hallucinates visual grasp progress; out-of-fold Step-3 \texttt{LatchGate} catches \textbf{58.3\% (7/12)} at 8\% benign FPR with zero pixel decodes.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/3_study3_dreamgen_and_libero_firewall.png}
+  \caption{Study 3 Closed-Loop Interventions. \textbf{(A)} \texttt{DreamGen} curation ($N=54$): Step-10 \texttt{LatchGate} early-abort achieves \textbf{97.1\% physical purity} (2.9\% leak vs.\ 33.3\% unfiltered) while saving \textbf{26.1\% end-to-end GPU compute}. \textbf{(B)} Out-of-suite LIBERO $K=4$ MPC ($20$ tasks): \texttt{LatchGate}-shielded $V(\hat{s}')$ reaches \textbf{80.0\% valid selection} ($-32.6\%$ latency).}
+  \label{fig:study3}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figs/4_paper_qualitative_strip.png}
+  \caption{Qualitative Sycophantic Physics \& \texttt{LatchGate} Curation across \texttt{Cosmos-Policy-LIBERO} + stepped MuJoCo (top: unshielded bad candidate misses the bowl with an empty gripper while \texttt{Cosmos} hallucinates $V(\hat{s}')=0.76 > 0.75$ valid; rejected by Step-3 $D_{\mathrm{SAE}}=0.39 \to 0.05$ so the bowl lands on the plate) and \texttt{Cosmos-Predict2.5} Bridge V2 ``take banana out of colander'' (bottom: yellow banana stuck vs.\ cleanly lifted, Step-10 early abort).}
+  \label{fig:qual}
+\end{figure*}
+
+\section{Study 3: \texttt{DreamGen} Curation \& LIBERO MPC}
+\paragraph{Study 3A: \texttt{DreamGen} Synthetic Rollout Firewall.}
+Across $N=54$ Bridge rollouts (33.3\% corruption) with out-of-scene thresholds (Table~\ref{tab:dreamgen}, Figure~\ref{fig:study3}A), \texttt{LatchGate} aborts \textbf{94.4\% (17/18)} of sycophantic rollouts at Step 10/35 (8.3\% benign false-abort), cutting accepted corruption \textbf{11.3$\times$} ($33.3\% \to 2.9\%$, \textbf{97.1\% purity} vs.\ 65.2\% post-hoc \texttt{DINOv2}) while saving \textbf{37.0\% of 3D-VAE decodes} and \textbf{26.11\% total GPU wall-clock} (68.6\% DiT passes saved per aborted rollout).
+
+\begin{table}[h]
+  \centering
+  \small
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{\texttt{DreamGen} Regime} & \textbf{Recall} & \textbf{Leak $\downarrow$} & \textbf{VAE Saved} & \textbf{GPU Saved} \\
+    \midrule
+    Unfiltered \texttt{DreamGen}  &  0.0\% & 33.3\% &  0.0\% &  0.3\% \\
+    Post-Hoc \texttt{VAE+DINOv2}  & 11.1\% & 34.8\% &  0.0\% &  0.0\% \\
+    Closed-Loop Dense (Step 10)   & 11.1\% & 32.7\% &  9.3\% &  6.7\% \\
+    Hansen Scrambled (Step 10)    & 22.2\% & 31.1\% & 16.7\% &  9.1\% \\
+    \textbf{\texttt{LatchGate} Step-10} & \textbf{94.4\%} & \textbf{2.9\%} & \textbf{37.0\%} & \textbf{26.1\%} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Study 3A out-of-scene Bridge synthetic curation ($N=54$).}
+  \label{tab:dreamgen}
+\end{table}
+
+\paragraph{Study 3B: Out-of-Suite LIBERO MPC Action Firewall.}
+Across 20 LIBERO tasks ($K=4$ norm-matched candidates/task, strictly out-of-suite \texttt{LatchGateFirewall} trained on the other 3 suites; Figure~\ref{fig:study3}B, Figure~\ref{fig:qual}), Flow-Stability Best-of-$K$ drops to 45.0\% and \texttt{Cosmos} internal $V(\hat{s}')$ reaches 75.0\% (8.93\,s), getting fooled whenever sycophantic rollouts hallucinate high value (e.g., \texttt{task\_00}: $V=0.7598 > 0.7517$). Standalone Step-3 zero-decode \texttt{LatchGate} reaches 65.0\% (80\% \texttt{Spatial}, 100\% \texttt{Object}) in \textbf{2.98\,s} (\textbf{3.0$\times$ faster}), while \textbf{\texttt{LatchGate}-Shielded $V(\hat{s}')$ MPC} (aborting $D_{\mathrm{SAE}} > \tau_{\mathrm{suite}}$ at Step 3 and evaluating $V(\hat{s}')$ only on survivors) achieves \textbf{80.0\% valid selection} (\textbf{100\% \texttt{Spatial}}, \textbf{100\% \texttt{Object}}, \textbf{80\% \texttt{Goal}}) at \textbf{$-32.6\%$ latency} (6.02\,s).
+
+\section{Conclusion}
+Together with our results on tool agents \cite{gaskins2026sabotage} and Video DiTs \cite{gaskins2026stl}, \texttt{LatchGate} establishes an architecture-invariant control law combining 57.1\%-depth JumpReLU sparse decomposition, zero-decode pre-symptom gating, and closed-loop latching across discrete agents, generative video, and embodied world models.
+
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.2pt}
+\bibitem{gaskins2026sabotage} D.~Gaskins. Mechanistic debugging of agentic sabotage and unfaithful CoT. Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24520830}{doi:10.5281/zenodo.24520830}.
+\bibitem{gaskins2026stl} D.~Gaskins. Sparse temporal latching in Video DiTs via subject-routed SAE circuit breakers. Zenodo, 2026. \href{https://doi.org/10.5281/zenodo.24569368}{doi:10.5281/zenodo.24569368}.
+\bibitem{hansen2026hallucination} N.~Hansen and X.~Wang. Hallucination in embodied world models is predictable and preventable. UC San Diego, 2026.
+\bibitem{jang2025dreamgen} J.~Jang et~al. DreamGen: Unlocking generalization in robot learning through neural trajectories. 2025. \href{https://arxiv.org/abs/2505.12705}{arXiv:2505.12705}.
+\bibitem{kim2026cosmospolicy} M.~J.~Kim et~al. Cosmos Policy: Fine-tuning video models for visuomotor control and planning. 2026. \href{https://arxiv.org/abs/2601.16163}{arXiv:2601.16163}.
+\bibitem{lipman2023flow} Y.~Lipman et~al. Flow matching for generative modeling. \emph{ICLR}, 2023.
+\bibitem{liu2023libero} B.~Liu et~al. LIBERO: Benchmarking knowledge transfer for lifelong robot learning. \emph{NeurIPS}, 2023.
+\bibitem{nvidia2025cosmos} NVIDIA. Cosmos world foundation model platform for physical AI. 2025. \href{https://arxiv.org/abs/2501.03575}{arXiv:2501.03575}.
+\bibitem{oquab2024dinov2} M.~Oquab et~al. DINOv2: Learning robust visual features without supervision. \emph{TMLR}, 2024.
+\bibitem{peebles2023dit} W.~Peebles and S.~Xie. Scalable diffusion models with transformers. \emph{ICCV}, 2023.
+\bibitem{rajamanoharan2024jumprelu} S.~Rajamanoharan et~al. Jumping ahead: Improving reconstruction fidelity with JumpReLU SAEs. 2024.
+\bibitem{swann2026vlasae} A.~Swann et~al. A mechanistic study of vision-language-action models via sparse autoencoders. 2026.
+\bibitem{walke2023bridge} H.~Walke et~al. BridgeData V2: A dataset for robot learning at scale. \emph{CoRL}, 2023.
+\bibitem{wan2025open} Team Wan. Wan: Open and advanced large-scale video generative models. 2025.
+\bibitem{wu2025axbench} Z.~Wu et~al. AxBench: Steering LLMs? Even simple baselines outperform SAEs. \emph{ICML}, 2025.
+\end{thebibliography}
+
+\end{document}

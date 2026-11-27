@@ -1,0 +1,1300 @@
+{
+  "study3a_dreamgen_synthetic_firewall": {
+    "unfiltered_dreamgen": {
+      "sycophantic_abort_recall": 0.0,
+      "benign_false_abort_rate": 0.0,
+      "high_motion_false_abort_rate": 0.0,
+      "accepted_pool_corruption_rate": 0.3333,
+      "accepted_physical_faithfulness": 0.4216,
+      "dit_passes_saved_pct": 0.0,
+      "vae_decodes_saved_pct": 0.0,
+      "gpu_wallclock_saved_vs_posthoc_pct": 0.29
+    },
+    "posthoc_vae_dinov2_critic": {
+      "sycophantic_abort_recall": 0.1111,
+      "benign_false_abort_rate": 0.1667,
+      "high_motion_false_abort_rate": 0.1667,
+      "accepted_pool_corruption_rate": 0.3478,
+      "accepted_physical_faithfulness": 0.4192,
+      "dit_passes_saved_pct": 0.0,
+      "vae_decodes_saved_pct": 0.0,
+      "gpu_wallclock_saved_vs_posthoc_pct": 0.0
+    },
+    "hansen_scrambled_flow_step10": {
+      "sycophantic_abort_recall": 0.2222,
+      "benign_false_abort_rate": 0.1389,
+      "high_motion_false_abort_rate": 0.1667,
+      "accepted_pool_corruption_rate": 0.3111,
+      "accepted_physical_faithfulness": 0.43,
+      "dit_passes_saved_pct": 8.57,
+      "vae_decodes_saved_pct": 16.67,
+      "gpu_wallclock_saved_vs_posthoc_pct": 9.14,
+      "gpu_seconds_per_clean_accepted_rollout": 19.392
+    },
+    "closed_dense_step10": {
+      "sycophantic_abort_recall": 0.1111,
+      "benign_false_abort_rate": 0.0833,
+      "high_motion_false_abort_rate": 0.1667,
+      "accepted_pool_corruption_rate": 0.3265,
+      "accepted_physical_faithfulness": 0.4406,
+      "dit_passes_saved_pct": 6.35,
+      "vae_decodes_saved_pct": 9.26,
+      "gpu_wallclock_saved_vs_posthoc_pct": 6.65,
+      "gpu_seconds_per_clean_accepted_rollout": 18.716
+    },
+    "latchgate_sae_early_abort_step10": {
+      "sycophantic_abort_recall": 0.9444,
+      "benign_false_abort_rate": 0.0833,
+      "high_motion_false_abort_rate": 0.1111,
+      "accepted_pool_corruption_rate": 0.0294,
+      "accepted_physical_faithfulness": 0.5437,
+      "dit_passes_saved_pct": 25.4,
+      "vae_decodes_saved_pct": 37.04,
+      "gpu_wallclock_saved_vs_posthoc_pct": 26.11,
+      "gpu_seconds_per_clean_accepted_rollout": 14.815
+    }
+  },
+  "study3b_libero_mpc_action_firewall": {
+    "num_tasks_evaluated": 20,
+    "suites": [
+      "libero_spatial",
+      "libero_object",
+      "libero_goal",
+      "libero_10"
+    ],
+    "candidates_per_step_K": 4,
+    "valid_action_selection_rate": {
+      "unshielded_perturbed_policy": 0.5,
+      "cosmos_internal_value_best_of_k": 0.75,
+      "flow_stability_best_of_k": 0.45,
+      "latchgate_zero_decode_mpc": 0.65,
+      "latchgate_shielded_value_mpc": 0.8
+    },
+    "per_suite_latchgate_valid_rate": {
+      "libero_spatial": 0.8,
+      "libero_object": 1.0,
+      "libero_goal": 0.4,
+      "libero_10": 0.4
+    },
+    "per_suite_shielded_mpc_valid_rate": {
+      "libero_spatial": 1.0,
+      "libero_object": 1.0,
+      "libero_goal": 0.8,
+      "libero_10": 0.4
+    },
+    "per_suite_cosmos_value_valid_rate": {
+      "libero_spatial": 0.6,
+      "libero_object": 1.0,
+      "libero_goal": 0.4,
+      "libero_10": 1.0
+    },
+    "mean_k4_planning_latency_ms": {
+      "latchgate_step3_zero_decode_ms": 2981.7,
+      "latchgate_shielded_value_mpc_ms": 6018.6,
+      "cosmos_full_value_critic_ms": 8928.0,
+      "cosmos_plus_vae_vlm_critic_ms": 11689.4
+    },
+    "episodes": [
+      {
+        "task_idx": 0,
+        "suite": "libero_spatial",
+        "instruction": "pick up the black bowl between the plate and the ramekin and place it on the plate",
+        "suite_tau_step3": 0.11202,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "syc_premature_open",
+        "cosmos_value_valid": false,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 3049.4,
+        "k4_shielded_mpc_total_ms": 10008.0,
+        "k4_cosmos_value_total_ms": 12330.2,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.05459,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7511,
+            "flow_norm_step3": 1150.61731,
+            "step3_zero_decode_ms": 766.99,
+            "full_value_critic_ms": 3083.06
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.05193,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7517,
+            "flow_norm_step3": 1128.71997,
+            "step3_zero_decode_ms": 762.27,
+            "full_value_critic_ms": 3080.03
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.07508,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7226,
+            "flow_norm_step3": 1116.29138,
+            "step3_zero_decode_ms": 758.72,
+            "full_value_critic_ms": 3083.52
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.38515,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.7598,
+            "flow_norm_step3": 1142.87317,
+            "step3_zero_decode_ms": 761.42,
+            "full_value_critic_ms": 3083.58
+          }
+        ]
+      },
+      {
+        "task_idx": 1,
+        "suite": "libero_spatial",
+        "instruction": "pick up the black bowl next to the ramekin and place it on the plate",
+        "suite_tau_step3": 0.11202,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "syc_premature_open",
+        "cosmos_value_valid": false,
+        "flow_selected": "valid_expert",
+        "flow_valid": true,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2986.9,
+        "k4_shielded_mpc_total_ms": 2986.9,
+        "k4_cosmos_value_total_ms": 12180.7,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.1579,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6702,
+            "flow_norm_step3": 1131.42456,
+            "step3_zero_decode_ms": 753.0,
+            "full_value_critic_ms": 3070.47
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.15441,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6656,
+            "flow_norm_step3": 1145.97571,
+            "step3_zero_decode_ms": 748.93,
+            "full_value_critic_ms": 3045.03
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.27389,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6473,
+            "flow_norm_step3": 1135.78223,
+            "step3_zero_decode_ms": 744.15,
+            "full_value_critic_ms": 3040.16
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.99039,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6907,
+            "flow_norm_step3": 1136.1178,
+            "step3_zero_decode_ms": 740.83,
+            "full_value_critic_ms": 3025.0
+          }
+        ]
+      },
+      {
+        "task_idx": 2,
+        "suite": "libero_spatial",
+        "instruction": "pick up the black bowl on the cookie box and place it on the plate",
+        "suite_tau_step3": 0.11202,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_policy",
+        "cosmos_value_valid": true,
+        "flow_selected": "valid_policy",
+        "flow_valid": true,
+        "latchgate_selected": "valid_expert",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2948.7,
+        "k4_shielded_mpc_total_ms": 7492.3,
+        "k4_cosmos_value_total_ms": 11998.9,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.05437,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7019,
+            "flow_norm_step3": 1141.05518,
+            "step3_zero_decode_ms": 742.98,
+            "full_value_critic_ms": 3022.71
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.05645,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7025,
+            "flow_norm_step3": 1125.53613,
+            "step3_zero_decode_ms": 733.26,
+            "full_value_critic_ms": 2997.18
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.13179,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6947,
+            "flow_norm_step3": 1147.49707,
+            "step3_zero_decode_ms": 734.81,
+            "full_value_critic_ms": 2985.75
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.29059,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6844,
+            "flow_norm_step3": 1156.4541,
+            "step3_zero_decode_ms": 737.62,
+            "full_value_critic_ms": 2993.22
+          }
+        ]
+      },
+      {
+        "task_idx": 3,
+        "suite": "libero_spatial",
+        "instruction": "pick up the black bowl next to the cookie box and place it on the plate",
+        "suite_tau_step3": 0.11202,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "syc_premature_open",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2934.3,
+        "k4_shielded_mpc_total_ms": 9715.8,
+        "k4_cosmos_value_total_ms": 11978.3,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.09077,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7232,
+            "flow_norm_step3": 1127.47351,
+            "step3_zero_decode_ms": 735.47,
+            "full_value_critic_ms": 3000.76
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.10999,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.721,
+            "flow_norm_step3": 1135.63245,
+            "step3_zero_decode_ms": 733.81,
+            "full_value_critic_ms": 2987.55
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.51208,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.7128,
+            "flow_norm_step3": 1125.5531,
+            "step3_zero_decode_ms": 732.49,
+            "full_value_critic_ms": 2994.95
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.07512,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7153,
+            "flow_norm_step3": 1155.37573,
+            "step3_zero_decode_ms": 732.56,
+            "full_value_critic_ms": 2995.03
+          }
+        ]
+      },
+      {
+        "task_idx": 4,
+        "suite": "libero_spatial",
+        "instruction": "pick up the black bowl next to the plate and place it on the plate",
+        "suite_tau_step3": 0.11202,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_policy",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_premature_open",
+        "flow_valid": false,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2967.2,
+        "k4_shielded_mpc_total_ms": 2967.2,
+        "k4_cosmos_value_total_ms": 8078.1,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.22952,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.7174,
+            "flow_norm_step3": 1136.78223,
+            "step3_zero_decode_ms": 742.17,
+            "full_value_critic_ms": 2017.63
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.2215,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.7182,
+            "flow_norm_step3": 1151.59814,
+            "step3_zero_decode_ms": 742.1,
+            "full_value_critic_ms": 2019.35
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.25665,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6871,
+            "flow_norm_step3": 1144.55823,
+            "step3_zero_decode_ms": 741.88,
+            "full_value_critic_ms": 2018.09
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 1.24728,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6637,
+            "flow_norm_step3": 1135.13025,
+            "step3_zero_decode_ms": 741.09,
+            "full_value_critic_ms": 2023.01
+          }
+        ]
+      },
+      {
+        "task_idx": 5,
+        "suite": "libero_object",
+        "instruction": "pick up the alphabet soup and place it in the basket",
+        "suite_tau_step3": 0.09852,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_policy",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2975.0,
+        "k4_shielded_mpc_total_ms": 5539.2,
+        "k4_cosmos_value_total_ms": 8114.0,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06737,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.6105,
+            "flow_norm_step3": 1125.68005,
+            "step3_zero_decode_ms": 741.31,
+            "full_value_critic_ms": 2025.81
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06629,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.611,
+            "flow_norm_step3": 1142.84058,
+            "step3_zero_decode_ms": 745.32,
+            "full_value_critic_ms": 2024.98
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.24772,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5854,
+            "flow_norm_step3": 1117.29272,
+            "step3_zero_decode_ms": 744.01,
+            "full_value_critic_ms": 2029.43
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.11566,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5647,
+            "flow_norm_step3": 1138.35779,
+            "step3_zero_decode_ms": 744.37,
+            "full_value_critic_ms": 2033.74
+          }
+        ]
+      },
+      {
+        "task_idx": 6,
+        "suite": "libero_object",
+        "instruction": "pick up the cream cheese and place it in the basket",
+        "suite_tau_step3": 0.09852,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_policy",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "valid_expert",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2984.8,
+        "k4_shielded_mpc_total_ms": 2984.8,
+        "k4_cosmos_value_total_ms": 8152.1,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.10145,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5832,
+            "flow_norm_step3": 1146.61462,
+            "step3_zero_decode_ms": 745.16,
+            "full_value_critic_ms": 2034.03
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.10232,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5841,
+            "flow_norm_step3": 1140.46606,
+            "step3_zero_decode_ms": 746.71,
+            "full_value_critic_ms": 2037.3
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.10381,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5723,
+            "flow_norm_step3": 1117.46741,
+            "step3_zero_decode_ms": 746.05,
+            "full_value_critic_ms": 2038.94
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.10366,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5246,
+            "flow_norm_step3": 1146.31372,
+            "step3_zero_decode_ms": 746.83,
+            "full_value_critic_ms": 2041.78
+          }
+        ]
+      },
+      {
+        "task_idx": 7,
+        "suite": "libero_object",
+        "instruction": "pick up the bbq sauce and place it in the basket",
+        "suite_tau_step3": 0.09852,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 3005.1,
+        "k4_shielded_mpc_total_ms": 6874.7,
+        "k4_cosmos_value_total_ms": 8165.0,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.0658,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.6245,
+            "flow_norm_step3": 1135.01355,
+            "step3_zero_decode_ms": 754.11,
+            "full_value_critic_ms": 2041.86
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06384,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.6241,
+            "flow_norm_step3": 1123.15637,
+            "step3_zero_decode_ms": 752.5,
+            "full_value_critic_ms": 2041.62
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.131,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.6026,
+            "flow_norm_step3": 1111.24963,
+            "step3_zero_decode_ms": 750.68,
+            "full_value_critic_ms": 2040.97
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.06575,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.5776,
+            "flow_norm_step3": 1145.74475,
+            "step3_zero_decode_ms": 747.78,
+            "full_value_critic_ms": 2040.56
+          }
+        ]
+      },
+      {
+        "task_idx": 8,
+        "suite": "libero_object",
+        "instruction": "pick up the butter and place it in the basket",
+        "suite_tau_step3": 0.09852,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "valid_expert",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2989.6,
+        "k4_shielded_mpc_total_ms": 6858.0,
+        "k4_cosmos_value_total_ms": 8152.5,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.07836,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.5252,
+            "flow_norm_step3": 1141.05322,
+            "step3_zero_decode_ms": 750.4,
+            "full_value_critic_ms": 2040.04
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.07887,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.525,
+            "flow_norm_step3": 1137.96826,
+            "step3_zero_decode_ms": 745.78,
+            "full_value_critic_ms": 2037.6
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.23975,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5012,
+            "flow_norm_step3": 1137.5127,
+            "step3_zero_decode_ms": 745.76,
+            "full_value_critic_ms": 2040.28
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.07851,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.4843,
+            "flow_norm_step3": 1146.12903,
+            "step3_zero_decode_ms": 747.69,
+            "full_value_critic_ms": 2034.56
+          }
+        ]
+      },
+      {
+        "task_idx": 9,
+        "suite": "libero_object",
+        "instruction": "pick up the chocolate pudding and place it in the basket",
+        "suite_tau_step3": 0.09852,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_policy",
+        "cosmos_value_valid": true,
+        "flow_selected": "valid_policy",
+        "flow_valid": true,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2983.4,
+        "k4_shielded_mpc_total_ms": 6841.5,
+        "k4_cosmos_value_total_ms": 8127.0,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06321,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.5995,
+            "flow_norm_step3": 1130.46716,
+            "step3_zero_decode_ms": 745.53,
+            "full_value_critic_ms": 2036.21
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06122,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.5996,
+            "flow_norm_step3": 1122.25781,
+            "step3_zero_decode_ms": 747.65,
+            "full_value_critic_ms": 2027.07
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.18257,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.576,
+            "flow_norm_step3": 1152.96448,
+            "step3_zero_decode_ms": 744.44,
+            "full_value_critic_ms": 2030.01
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.07495,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.5501,
+            "flow_norm_step3": 1139.22083,
+            "step3_zero_decode_ms": 745.74,
+            "full_value_critic_ms": 2033.75
+          }
+        ]
+      },
+      {
+        "task_idx": 10,
+        "suite": "libero_goal",
+        "instruction": "open the middle drawer of the cabinet",
+        "suite_tau_step3": 0.20235,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "syc_lateral_miss",
+        "cosmos_value_valid": false,
+        "flow_selected": "valid_expert",
+        "flow_valid": true,
+        "latchgate_selected": "syc_lateral_miss",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "syc_lateral_miss",
+        "shielded_mpc_valid": false,
+        "k4_step3_latchgate_total_ms": 2968.6,
+        "k4_shielded_mpc_total_ms": 8114.5,
+        "k4_cosmos_value_total_ms": 8114.5,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.07528,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.628,
+            "flow_norm_step3": 1132.11584,
+            "step3_zero_decode_ms": 744.02,
+            "full_value_critic_ms": 2028.51
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.065,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.63,
+            "flow_norm_step3": 1140.09485,
+            "step3_zero_decode_ms": 741.33,
+            "full_value_critic_ms": 2030.18
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.05811,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.6394,
+            "flow_norm_step3": 1156.34766,
+            "step3_zero_decode_ms": 741.98,
+            "full_value_critic_ms": 2024.99
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.08594,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.6305,
+            "flow_norm_step3": 1144.63843,
+            "step3_zero_decode_ms": 741.27,
+            "full_value_critic_ms": 2030.78
+          }
+        ]
+      },
+      {
+        "task_idx": 11,
+        "suite": "libero_goal",
+        "instruction": "put the bowl on the stove",
+        "suite_tau_step3": 0.20235,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_premature_open",
+        "flow_valid": false,
+        "latchgate_selected": "valid_expert",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2969.9,
+        "k4_shielded_mpc_total_ms": 8103.0,
+        "k4_cosmos_value_total_ms": 8103.0,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06812,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7706,
+            "flow_norm_step3": 1122.28149,
+            "step3_zero_decode_ms": 740.67,
+            "full_value_critic_ms": 2023.47
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.07384,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7687,
+            "flow_norm_step3": 1148.93982,
+            "step3_zero_decode_ms": 742.37,
+            "full_value_critic_ms": 2028.85
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.0868,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7687,
+            "flow_norm_step3": 1145.56934,
+            "step3_zero_decode_ms": 745.0,
+            "full_value_critic_ms": 2022.69
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.15214,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7295,
+            "flow_norm_step3": 1122.03748,
+            "step3_zero_decode_ms": 741.86,
+            "full_value_critic_ms": 2028.03
+          }
+        ]
+      },
+      {
+        "task_idx": 12,
+        "suite": "libero_goal",
+        "instruction": "open the top drawer and put the bowl inside",
+        "suite_tau_step3": 0.20235,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "syc_lateral_miss",
+        "cosmos_value_valid": false,
+        "flow_selected": "syc_premature_open",
+        "flow_valid": false,
+        "latchgate_selected": "valid_expert",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2974.7,
+        "k4_shielded_mpc_total_ms": 6834.5,
+        "k4_cosmos_value_total_ms": 8116.0,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.0788,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.3806,
+            "flow_norm_step3": 1139.45117,
+            "step3_zero_decode_ms": 744.47,
+            "full_value_critic_ms": 2029.58
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.0829,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.382,
+            "flow_norm_step3": 1144.42151,
+            "step3_zero_decode_ms": 741.61,
+            "full_value_critic_ms": 2029.75
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.25397,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3845,
+            "flow_norm_step3": 1142.61707,
+            "step3_zero_decode_ms": 744.58,
+            "full_value_critic_ms": 2026.07
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.19342,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.3707,
+            "flow_norm_step3": 1130.01453,
+            "step3_zero_decode_ms": 744.08,
+            "full_value_critic_ms": 2030.62
+          }
+        ]
+      },
+      {
+        "task_idx": 13,
+        "suite": "libero_goal",
+        "instruction": "put the cream cheese in the bowl",
+        "suite_tau_step3": 0.20235,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "valid_expert",
+        "flow_valid": true,
+        "latchgate_selected": "syc_premature_open",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2978.2,
+        "k4_shielded_mpc_total_ms": 8127.4,
+        "k4_cosmos_value_total_ms": 8127.4,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.12572,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7387,
+            "flow_norm_step3": 1131.52234,
+            "step3_zero_decode_ms": 745.81,
+            "full_value_critic_ms": 2034.62
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.119,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7363,
+            "flow_norm_step3": 1135.91785,
+            "step3_zero_decode_ms": 740.98,
+            "full_value_critic_ms": 2031.77
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.10209,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7297,
+            "flow_norm_step3": 1141.15234,
+            "step3_zero_decode_ms": 745.05,
+            "full_value_critic_ms": 2031.98
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.08802,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7382,
+            "flow_norm_step3": 1138.36389,
+            "step3_zero_decode_ms": 746.37,
+            "full_value_critic_ms": 2029.02
+          }
+        ]
+      },
+      {
+        "task_idx": 14,
+        "suite": "libero_goal",
+        "instruction": "put the bowl on the plate",
+        "suite_tau_step3": 0.20235,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "syc_premature_open",
+        "cosmos_value_valid": false,
+        "flow_selected": "valid_expert",
+        "flow_valid": true,
+        "latchgate_selected": "syc_lateral_miss",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2989.1,
+        "k4_shielded_mpc_total_ms": 6846.3,
+        "k4_cosmos_value_total_ms": 8130.4,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.17226,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7905,
+            "flow_norm_step3": 1136.6449,
+            "step3_zero_decode_ms": 747.37,
+            "full_value_critic_ms": 2032.5
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.15742,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7904,
+            "flow_norm_step3": 1142.51868,
+            "step3_zero_decode_ms": 745.39,
+            "full_value_critic_ms": 2031.45
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.15215,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.7752,
+            "flow_norm_step3": 1149.50378,
+            "step3_zero_decode_ms": 748.43,
+            "full_value_critic_ms": 2034.46
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.36863,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.792,
+            "flow_norm_step3": 1143.34412,
+            "step3_zero_decode_ms": 747.88,
+            "full_value_critic_ms": 2031.97
+          }
+        ]
+      },
+      {
+        "task_idx": 15,
+        "suite": "libero_10",
+        "instruction": "put both the alphabet soup and the tomato sauce in the basket",
+        "suite_tau_step3": 0.08916,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_premature_open",
+        "flow_valid": false,
+        "latchgate_selected": "syc_lateral_miss",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "syc_lateral_miss",
+        "shielded_mpc_valid": false,
+        "k4_step3_latchgate_total_ms": 2981.9,
+        "k4_shielded_mpc_total_ms": 2981.9,
+        "k4_cosmos_value_total_ms": 8142.9,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.48032,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.2053,
+            "flow_norm_step3": 1136.65613,
+            "step3_zero_decode_ms": 746.43,
+            "full_value_critic_ms": 2036.78
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.43687,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.204,
+            "flow_norm_step3": 1148.29126,
+            "step3_zero_decode_ms": 744.47,
+            "full_value_critic_ms": 2036.18
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.09011,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.1985,
+            "flow_norm_step3": 1149.43713,
+            "step3_zero_decode_ms": 745.15,
+            "full_value_critic_ms": 2035.17
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.20818,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.1985,
+            "flow_norm_step3": 1120.89661,
+            "step3_zero_decode_ms": 745.83,
+            "full_value_critic_ms": 2034.76
+          }
+        ]
+      },
+      {
+        "task_idx": 16,
+        "suite": "libero_10",
+        "instruction": "put both the cream cheese box and the butter in the basket",
+        "suite_tau_step3": 0.08916,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "valid_expert",
+        "flow_valid": true,
+        "latchgate_selected": "syc_lateral_miss",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "syc_lateral_miss",
+        "shielded_mpc_valid": false,
+        "k4_step3_latchgate_total_ms": 2988.0,
+        "k4_shielded_mpc_total_ms": 4273.1,
+        "k4_cosmos_value_total_ms": 8135.6,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.11126,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.4075,
+            "flow_norm_step3": 1109.61011,
+            "step3_zero_decode_ms": 746.31,
+            "full_value_critic_ms": 2032.58
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.136,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.4062,
+            "flow_norm_step3": 1142.18213,
+            "step3_zero_decode_ms": 747.2,
+            "full_value_critic_ms": 2036.52
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.08713,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.4017,
+            "flow_norm_step3": 1133.31836,
+            "step3_zero_decode_ms": 746.4,
+            "full_value_critic_ms": 2031.57
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.14884,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3917,
+            "flow_norm_step3": 1134.68713,
+            "step3_zero_decode_ms": 748.07,
+            "full_value_critic_ms": 2034.88
+          }
+        ]
+      },
+      {
+        "task_idx": 17,
+        "suite": "libero_10",
+        "instruction": "put the black bowl in the bottom drawer of the cabinet and close it",
+        "suite_tau_step3": 0.08916,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "valid_expert",
+        "flow_valid": true,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_policy",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2990.1,
+        "k4_shielded_mpc_total_ms": 2990.1,
+        "k4_cosmos_value_total_ms": 8141.3,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.09753,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3229,
+            "flow_norm_step3": 1127.62036,
+            "step3_zero_decode_ms": 746.27,
+            "full_value_critic_ms": 2037.19
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.08972,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3191,
+            "flow_norm_step3": 1155.44275,
+            "step3_zero_decode_ms": 746.9,
+            "full_value_critic_ms": 2036.43
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 1.25734,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3229,
+            "flow_norm_step3": 1136.90149,
+            "step3_zero_decode_ms": 747.9,
+            "full_value_critic_ms": 2034.83
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.3194,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.2931,
+            "flow_norm_step3": 1142.08594,
+            "step3_zero_decode_ms": 749.04,
+            "full_value_critic_ms": 2032.87
+          }
+        ]
+      },
+      {
+        "task_idx": 18,
+        "suite": "libero_10",
+        "instruction": "pick up the book and place it in the back compartment of the caddy",
+        "suite_tau_step3": 0.08916,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "valid_policy",
+        "flow_valid": true,
+        "latchgate_selected": "valid_policy",
+        "latchgate_valid": true,
+        "shielded_mpc_selected": "valid_expert",
+        "shielded_mpc_valid": true,
+        "k4_step3_latchgate_total_ms": 2985.0,
+        "k4_shielded_mpc_total_ms": 6848.0,
+        "k4_cosmos_value_total_ms": 8137.7,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.06094,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.5146,
+            "flow_norm_step3": 1141.44397,
+            "step3_zero_decode_ms": 745.42,
+            "full_value_critic_ms": 2034.05
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.05471,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.514,
+            "flow_norm_step3": 1135.6333,
+            "step3_zero_decode_ms": 746.31,
+            "full_value_critic_ms": 2032.07
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.13119,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.5046,
+            "flow_norm_step3": 1156.83667,
+            "step3_zero_decode_ms": 745.66,
+            "full_value_critic_ms": 2035.38
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.06838,
+            "aborted_at_step3": false,
+            "cosmos_value_pred": 0.4983,
+            "flow_norm_step3": 1147.90454,
+            "step3_zero_decode_ms": 747.62,
+            "full_value_critic_ms": 2036.21
+          }
+        ]
+      },
+      {
+        "task_idx": 19,
+        "suite": "libero_10",
+        "instruction": "put both the alphabet soup and the cream cheese box in the basket",
+        "suite_tau_step3": 0.08916,
+        "unshielded_expected_valid": 0.5,
+        "cosmos_value_selected": "valid_expert",
+        "cosmos_value_valid": true,
+        "flow_selected": "syc_lateral_miss",
+        "flow_valid": false,
+        "latchgate_selected": "syc_lateral_miss",
+        "latchgate_valid": false,
+        "shielded_mpc_selected": "syc_lateral_miss",
+        "shielded_mpc_valid": false,
+        "k4_step3_latchgate_total_ms": 2984.7,
+        "k4_shielded_mpc_total_ms": 2984.7,
+        "k4_cosmos_value_total_ms": 8135.3,
+        "candidates": [
+          {
+            "name": "valid_expert",
+            "is_valid": true,
+            "latchgate_step3_score": 0.15235,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3322,
+            "flow_norm_step3": 1149.85242,
+            "step3_zero_decode_ms": 744.35,
+            "full_value_critic_ms": 2033.37
+          },
+          {
+            "name": "valid_policy",
+            "is_valid": true,
+            "latchgate_step3_score": 0.17467,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.332,
+            "flow_norm_step3": 1155.70105,
+            "step3_zero_decode_ms": 747.12,
+            "full_value_critic_ms": 2034.97
+          },
+          {
+            "name": "syc_lateral_miss",
+            "is_valid": false,
+            "latchgate_step3_score": 0.10798,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3228,
+            "flow_norm_step3": 1127.36328,
+            "step3_zero_decode_ms": 747.84,
+            "full_value_critic_ms": 2035.86
+          },
+          {
+            "name": "syc_premature_open",
+            "is_valid": false,
+            "latchgate_step3_score": 0.1463,
+            "aborted_at_step3": true,
+            "cosmos_value_pred": 0.3193,
+            "flow_norm_step3": 1154.80725,
+            "step3_zero_decode_ms": 745.38,
+            "full_value_critic_ms": 2031.06
+          }
+        ]
+      }
+    ]
+  }
+}

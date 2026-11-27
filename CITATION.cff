@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, dual-backbone Cosmos JumpReLU SAE suite, or LatchGate zero-decode circuit-breaker code, please cite it using the metadata below."
+title: "Sycophantic Physics in Embodied World Models: Zero-Decode SAE Circuit Breakers for Action-Marginalized Hallucinations and Synthetic Rollout Curation"
+type: software
+version: 1.0.0
+doi: 10.5281/zenodo.24593275
+date-released: "2026-11-27"
+license: MIT
+url: "https://danielgaskins.com/sycophantic-world-models.html"
+repository-code: "https://github.com/danielgaskins/sycophantic-world-models"
+authors:
+  - family-names: Gaskins
+    given-names: Daniel
+    email: hello@danielgaskins.com
+    website: "https://danielgaskins.com/"
+keywords:
+  - embodied world models
+  - mechanistic interpretability
+  - sparse autoencoders
+  - JumpReLU
+  - NVIDIA Cosmos
+  - robotics
+  - synthetic data curation
+  - circuit breakers
