@@ -2,12 +2,13 @@
 
 [![Case Study](https://img.shields.io/badge/Case_Study-danielgaskins.com-8cbf24.svg)](https://danielgaskins.com/sycophantic-world-models.html)
 [![Paper PDF](https://img.shields.io/badge/Paper-PDF-b31b1b.svg)](paper/sycophantic_world_models_preprint.pdf)
+[![YouTube Overview](https://img.shields.io/badge/YouTube-8m_Overview-ff0000.svg)](https://youtu.be/R3XRDymITDo)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24593275.svg)](https://doi.org/10.5281/zenodo.24593275)
 [![arXiv Source](https://img.shields.io/badge/arXiv-LaTeX_Bundle-b31b1b.svg)](paper/sycophantic_world_models_arxiv_source.tar.gz)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **Zero-Decode SAE Circuit Breakers for Action-Marginalized Hallucinations and Synthetic Rollout Curation**  
-*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sycophantic-world-models.html](https://danielgaskins.com/sycophantic-world-models.html) · *Preprint & Archive DOI:* [`10.5281/zenodo.24593275`](https://doi.org/10.5281/zenodo.24593275) · *PDF:* [`paper/sycophantic_world_models_preprint.pdf`](paper/sycophantic_world_models_preprint.pdf) · *Full Report:* [`REPORT.md`](REPORT.md) · *Companion Trilogy Preprints:* [Paper 1: Agentic Sabotage (`doi:10.5281/zenodo.24520830`)](https://doi.org/10.5281/zenodo.24520830) · [Paper 2: Video DiT Temporal Latching (`doi:10.5281/zenodo.24569368`)](https://doi.org/10.5281/zenodo.24569368)
+*Author:* [Daniel Gaskins](https://danielgaskins.com/) · *Interactive Video Case Study:* [danielgaskins.com/sycophantic-world-models.html](https://danielgaskins.com/sycophantic-world-models.html) · *Video Overview (7:59):* [Watch on YouTube](https://youtu.be/R3XRDymITDo) · *Preprint & Archive DOI:* [`10.5281/zenodo.24593275`](https://doi.org/10.5281/zenodo.24593275) · *PDF:* [`paper/sycophantic_world_models_preprint.pdf`](paper/sycophantic_world_models_preprint.pdf) · *Full Report:* [`REPORT.md`](REPORT.md) · *Companion Trilogy Preprints:* [Paper 1: Agentic Sabotage (`doi:10.5281/zenodo.24520830`)](https://doi.org/10.5281/zenodo.24520830) · [Paper 2: Video DiT Temporal Latching (`doi:10.5281/zenodo.24569368`)](https://doi.org/10.5281/zenodo.24569368)
 
 ![Bridge V2 DreamGen Early-Abort Firewall Showcase](figures/showcase_bridge_dreamgen_firewall.gif)
 

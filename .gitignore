@@ -30,3 +30,4 @@ paper/arxiv_source/figs/
 !figures/**/*.gif
 !figures/**/*.mp4
 !results/**/*.json
+videos/
